@@ -1,0 +1,26 @@
+{
+  "challenge_module": "PaperComparator.Analytic.Challenge",
+  "solution_module": "PaperComparator.Analytic.Solution",
+  "theorem_names": [
+    "PaperComparator.Analytic.huaPickrellPowerSumsExist",
+    "PaperComparator.Analytic.finiteNormalization",
+    "PaperComparator.Analytic.theorem1_4",
+    "PaperComparator.Analytic.theorem1_5",
+    "PaperComparator.Analytic.theorem1_9",
+    "PaperComparator.Analytic.theorem1_11",
+    "PaperComparator.Analytic.corollary1_6",
+    "PaperComparator.Analytic.proposition1_10",
+    "PaperComparator.Analytic.limitingSecondPowerFourier_representsFromRight",
+    "PaperComparator.Analytic.limitingSecondPowerSqFourier_representsFromRight",
+    "PaperComparator.Analytic.proposal_integral_q_two",
+    "PaperComparator.Analytic.corollary1_13",
+    "PaperComparator.Analytic.sectionFourFiniteTau_painleveV",
+    "PaperComparator.Analytic.sectionFourLimitTau_painleveIII",
+    "PaperComparator.Analytic.proposal_limitPhi_integer_besselSeries"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,8 @@
+UTC start: 2026-12-06T13:27:32Z
+Pinned toolchain: leanprover/lean4:v4.35.0
+Per-stage timeout: 30m
+Bound logical CPUs: 2
+Comparator sandbox: Bubblewrap with private /run mount
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+bubblewrap 0.12.0

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite the mathematical source and identify the source snapshot used from this package."
+title: "Exchangeable arrays and integrable systems for characteristic polynomials of random matrices — Lean formalisation"
+type: software
+authors:
+  - name: "Exchangeable arrays formalisation"
+version: 0.1.0
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "Exchangeable arrays and integrable systems for characteristic polynomials of random matrices"
+  authors:
+    - family-names: Assiotis
+      given-names: Theo
+    - family-names: Gunes
+      given-names: Mustafa Alper
+    - family-names: Keating
+      given-names: Jonathan
+    - family-names: Wei
+      given-names: Fei
+  year: 2024
+  url: "https://arxiv.org/abs/2407.19233v3"

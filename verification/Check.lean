@@ -1,0 +1,55 @@
+import PaperComparator.Arrays.Solution
+import PaperComparator.Analytic.Solution
+
+#check PaperComparator.Arrays.theorem2_3
+#print axioms PaperComparator.Arrays.theorem2_3
+#check PaperComparator.Arrays.lemma2_5
+#print axioms PaperComparator.Arrays.lemma2_5
+#check PaperComparator.Arrays.proposition2_6
+#print axioms PaperComparator.Arrays.proposition2_6
+#check PaperComparator.Arrays.uStatistic_ae_eq_condExp
+#print axioms PaperComparator.Arrays.uStatistic_ae_eq_condExp
+#check PaperComparator.Arrays.proposition2_7
+#print axioms PaperComparator.Arrays.proposition2_7
+#check PaperComparator.Arrays.proposition2_8
+#print axioms PaperComparator.Arrays.proposition2_8
+#check PaperComparator.Arrays.proposition2_9
+#print axioms PaperComparator.Arrays.proposition2_9
+#check PaperComparator.Arrays.proposition2_11
+#print axioms PaperComparator.Arrays.proposition2_11
+#check PaperComparator.Arrays.theorem1_7
+#print axioms PaperComparator.Arrays.theorem1_7
+#check PaperComparator.Arrays.proposition2_12_rank_family
+#print axioms PaperComparator.Arrays.proposition2_12_rank_family
+#check PaperComparator.Arrays.ofReal_coefficient
+#print axioms PaperComparator.Arrays.ofReal_coefficient
+#check PaperComparator.Analytic.huaPickrellPowerSumsExist
+#print axioms PaperComparator.Analytic.huaPickrellPowerSumsExist
+#check PaperComparator.Analytic.finiteNormalization
+#print axioms PaperComparator.Analytic.finiteNormalization
+#check PaperComparator.Analytic.theorem1_4
+#print axioms PaperComparator.Analytic.theorem1_4
+#check PaperComparator.Analytic.theorem1_5
+#print axioms PaperComparator.Analytic.theorem1_5
+#check PaperComparator.Analytic.theorem1_9
+#print axioms PaperComparator.Analytic.theorem1_9
+#check PaperComparator.Analytic.theorem1_11
+#print axioms PaperComparator.Analytic.theorem1_11
+#check PaperComparator.Analytic.corollary1_6
+#print axioms PaperComparator.Analytic.corollary1_6
+#check PaperComparator.Analytic.proposition1_10
+#print axioms PaperComparator.Analytic.proposition1_10
+#check PaperComparator.Analytic.limitingSecondPowerFourier_representsFromRight
+#print axioms PaperComparator.Analytic.limitingSecondPowerFourier_representsFromRight
+#check PaperComparator.Analytic.limitingSecondPowerSqFourier_representsFromRight
+#print axioms PaperComparator.Analytic.limitingSecondPowerSqFourier_representsFromRight
+#check PaperComparator.Analytic.proposal_integral_q_two
+#print axioms PaperComparator.Analytic.proposal_integral_q_two
+#check PaperComparator.Analytic.corollary1_13
+#print axioms PaperComparator.Analytic.corollary1_13
+#check PaperComparator.Analytic.sectionFourFiniteTau_painleveV
+#print axioms PaperComparator.Analytic.sectionFourFiniteTau_painleveV
+#check PaperComparator.Analytic.sectionFourLimitTau_painleveIII
+#print axioms PaperComparator.Analytic.sectionFourLimitTau_painleveIII
+#check PaperComparator.Analytic.proposal_limitPhi_integer_besselSeries
+#print axioms PaperComparator.Analytic.proposal_limitPhi_integer_besselSeries

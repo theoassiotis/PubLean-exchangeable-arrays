@@ -1,0 +1,22 @@
+{
+  "verdicts.log": {
+    "original_sha256": "a0a88f81ae3108f9c9986219936e62011cbf44acc1322b79129a3d8042c9f7b9",
+    "copy_sha256": "a0a88f81ae3108f9c9986219936e62011cbf44acc1322b79129a3d8042c9f7b9",
+    "editing": "none"
+  },
+  "solution-axioms.log": {
+    "original_sha256": "f2171e0bef728a0f1799c1badf3145053daa97ffe6cbd39d7639ab389e012e76",
+    "copy_sha256": "602cf9270cb75f6bc2042a08acc31cc8f4db1b670813c2dfddb0e223432c86c3",
+    "editing": "Removed the command line containing a temporary consumer pathname."
+  },
+  "status.tsv": {
+    "original_sha256": "2081be0842204bec5518e7c8c5301079682c5e647a7caca6e39f9dc683913199",
+    "copy_sha256": "2081be0842204bec5518e7c8c5301079682c5e647a7caca6e39f9dc683913199",
+    "editing": "none"
+  },
+  "environment.txt": {
+    "original_sha256": "3c02b2a9dd0df4324b3006f02d8480fa9b94ec4307d229cf75a03b2e7609445d",
+    "copy_sha256": "22ed0d6f4db4ee039a1fae79f4758d7cfa2645f34396862f38aba922d2146b5b",
+    "editing": "Removed two development revision lines."
+  }
+}

@@ -1,0 +1,88 @@
+[comparator-arrays]
+Command: lake comparator --config comparator/arrays.json --paranoid
+Resolving dependencies
+Building PaperComparator.Arrays.Challenge
+⚠ [3098/3098] Built PaperComparator.Arrays.Challenge (4.8s)
+warning: PaperComparator/Arrays/Challenge.lean:13:8: declaration uses `sorry`
+warning: PaperComparator/Arrays/Challenge.lean:22:8: declaration uses `sorry`
+warning: PaperComparator/Arrays/Challenge.lean:31:8: declaration uses `sorry`
+warning: PaperComparator/Arrays/Challenge.lean:38:8: declaration uses `sorry`
+warning: PaperComparator/Arrays/Challenge.lean:45:8: declaration uses `sorry`
+warning: PaperComparator/Arrays/Challenge.lean:54:8: declaration uses `sorry`
+warning: PaperComparator/Arrays/Challenge.lean:65:8: declaration uses `sorry`
+warning: PaperComparator/Arrays/Challenge.lean:78:8: declaration uses `sorry`
+warning: PaperComparator/Arrays/Challenge.lean:95:8: declaration uses `sorry`
+warning: PaperComparator/Arrays/Challenge.lean:121:8: declaration uses `sorry`
+warning: PaperComparator/Arrays/Challenge.lean:134:8: declaration uses `sorry`
+Build completed successfully (3098 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, PaperComparator.Arrays.theorem2_3, PaperComparator.Arrays.lemma2_5, PaperComparator.Arrays.proposition2_6, PaperComparator.Arrays.uStatistic_ae_eq_condExp, PaperComparator.Arrays.proposition2_7, PaperComparator.Arrays.proposition2_8, PaperComparator.Arrays.proposition2_9, PaperComparator.Arrays.proposition2_11, PaperComparator.Arrays.theorem1_7, PaperComparator.Arrays.proposition2_12_rank_family, PaperComparator.Arrays.ofReal_coefficient, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PaperComparator.Arrays.Challenge
+Building PaperComparator.Arrays.Solution
+✔ [3695/3695] Built PaperComparator.Arrays.Solution (3.8s)
+Build completed successfully (3695 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, PaperComparator.Arrays.theorem2_3, PaperComparator.Arrays.lemma2_5, PaperComparator.Arrays.proposition2_6, PaperComparator.Arrays.uStatistic_ae_eq_condExp, PaperComparator.Arrays.proposition2_7, PaperComparator.Arrays.proposition2_8, PaperComparator.Arrays.proposition2_9, PaperComparator.Arrays.proposition2_11, PaperComparator.Arrays.theorem1_7, PaperComparator.Arrays.proposition2_12_rank_family, PaperComparator.Arrays.ofReal_coefficient, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PaperComparator.Arrays.Solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 46677 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 46677 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+
+[comparator-analytic]
+Command: lake comparator --config comparator/analytic.json --paranoid
+Resolving dependencies
+Building PaperComparator.Analytic.Challenge
+✔ [5713/5714] Built PaperComparator.Analytic.Definitions (6.6s)
+⚠ [5714/5714] Built PaperComparator.Analytic.Challenge (4.1s)
+warning: PaperComparator/Analytic/Challenge.lean:12:8: declaration uses `sorry`
+warning: PaperComparator/Analytic/Challenge.lean:19:8: declaration uses `sorry`
+warning: PaperComparator/Analytic/Challenge.lean:24:8: declaration uses `sorry`
+warning: PaperComparator/Analytic/Challenge.lean:44:8: declaration uses `sorry`
+warning: PaperComparator/Analytic/Challenge.lean:59:8: declaration uses `sorry`
+warning: PaperComparator/Analytic/Challenge.lean:73:8: declaration uses `sorry`
+warning: PaperComparator/Analytic/Challenge.lean:87:8: declaration uses `sorry`
+warning: PaperComparator/Analytic/Challenge.lean:94:8: declaration uses `sorry`
+warning: PaperComparator/Analytic/Challenge.lean:100:8: declaration uses `sorry`
+warning: PaperComparator/Analytic/Challenge.lean:106:8: declaration uses `sorry`
+warning: PaperComparator/Analytic/Challenge.lean:114:8: declaration uses `sorry`
+warning: PaperComparator/Analytic/Challenge.lean:122:8: declaration uses `sorry`
+warning: PaperComparator/Analytic/Challenge.lean:129:8: declaration uses `sorry`
+warning: PaperComparator/Analytic/Challenge.lean:134:8: declaration uses `sorry`
+warning: PaperComparator/Analytic/Challenge.lean:141:8: declaration uses `sorry`
+Build completed successfully (5714 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, PaperComparator.Analytic.huaPickrellPowerSumsExist, PaperComparator.Analytic.finiteNormalization, PaperComparator.Analytic.theorem1_4, PaperComparator.Analytic.theorem1_5, PaperComparator.Analytic.theorem1_9, PaperComparator.Analytic.theorem1_11, PaperComparator.Analytic.corollary1_6, PaperComparator.Analytic.proposition1_10, PaperComparator.Analytic.limitingSecondPowerFourier_representsFromRight, PaperComparator.Analytic.limitingSecondPowerSqFourier_representsFromRight, PaperComparator.Analytic.proposal_integral_q_two, PaperComparator.Analytic.corollary1_13, PaperComparator.Analytic.sectionFourFiniteTau_painleveV, PaperComparator.Analytic.sectionFourLimitTau_painleveIII, PaperComparator.Analytic.proposal_limitPhi_integer_besselSeries, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PaperComparator.Analytic.Challenge
+Building PaperComparator.Analytic.Solution
+✔ [5976/5976] Built PaperComparator.Analytic.Solution (4.8s)
+Build completed successfully (5976 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, PaperComparator.Analytic.huaPickrellPowerSumsExist, PaperComparator.Analytic.finiteNormalization, PaperComparator.Analytic.theorem1_4, PaperComparator.Analytic.theorem1_5, PaperComparator.Analytic.theorem1_9, PaperComparator.Analytic.theorem1_11, PaperComparator.Analytic.corollary1_6, PaperComparator.Analytic.proposition1_10, PaperComparator.Analytic.limitingSecondPowerFourier_representsFromRight, PaperComparator.Analytic.limitingSecondPowerSqFourier_representsFromRight, PaperComparator.Analytic.proposal_integral_q_two, PaperComparator.Analytic.corollary1_13, PaperComparator.Analytic.sectionFourFiniteTau_painleveV, PaperComparator.Analytic.sectionFourLimitTau_painleveIII, PaperComparator.Analytic.proposal_limitPhi_integer_besselSeries, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PaperComparator.Analytic.Solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 91990 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 91990 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+
+[production-build]
+Command: lake build
+Build completed successfully (5977 jobs).
+
+[solutions-build]
+Command: lake build +PaperComparator.Arrays.Solution +PaperComparator.Analytic.Solution
+Build completed successfully (5979 jobs).

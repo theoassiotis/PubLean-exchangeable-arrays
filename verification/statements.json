@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "statements": [
+    {
+      "declaration": "PaperComparator.Arrays.theorem2_3",
+      "signature": "theorem theorem2_3 :\n  ∀ (k : ℕ) (_hk : 1 ≤ k) (V : Type u) [MeasurableSpace V] [StandardBorelSpace V]\n    (μ : Measure (Array k V)) [IsProbabilityMeasure μ],\n    IsExchangeable μ → ∀ (J : ℕ → Index k),\n      Pairwise (fun i j => Disjoint (J i).val (J j).val) →\n      ProbabilityTheory.iCondIndepFun exchangeableSigma exchangeableSigma_le\n        (fun i a => a (J i)) μ",
+      "signature_token_sha256": "4acc345b9eb7fb02f74f543df8a55a7fe98895fbeab6e5ff1a5b682a81725d7f",
+      "challenge": "comparators/PaperComparator/Arrays/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Arrays.lemma2_5",
+      "signature": "theorem lemma2_5 :\n  ∀ (k : ℕ) (V : Type u) [MeasurableSpace V] [StandardBorelSpace V]\n    (μ : Measure (Array k V)) [IsProbabilityMeasure μ],\n    IsExchangeable μ → ∀ (c : ℕ → ℕ) (J : ℕ → Index k),\n      c 0 = 0 → StrictMono c →\n      (∀ j, (J j).val = Finset.Ico (c j) (c (j + 1))) →\n      ProbabilityTheory.iCondIndepFun tailSigma tailSigma_le (fun i a => a (J i)) μ",
+      "signature_token_sha256": "6b828165381d5953c0dd5899d343f398b4f97d847dddd20acb0df3e1db7c3e42",
+      "challenge": "comparators/PaperComparator/Arrays/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Arrays.proposition2_6",
+      "signature": "theorem proposition2_6 :\n  ∀ (k : ℕ) (V : Type u) [MeasurableSpace V]\n    (μ : Measure (Array k V)) [IsProbabilityMeasure μ],\n    IsExchangeable μ → ∀ A : Set (Array k V), MeasurableSet[exchangeableSigma] A →\n      ∃ B : Set (Array k V), MeasurableSet[tailSigma] B ∧ A =ᵐ[μ] B",
+      "signature_token_sha256": "f25f29cdbaf1faede1dae364ad51aa0587be662456f07282c66f9a384bd2b89c",
+      "challenge": "comparators/PaperComparator/Arrays/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Arrays.uStatistic_ae_eq_condExp",
+      "signature": "theorem uStatistic_ae_eq_condExp :\n  ∀ (k : ℕ) (μ : Measure (Array k ℝ)) [IsProbabilityMeasure μ],\n    IsExchangeable μ → ∀ (N : ℕ) (J : Index k),\n      J.val ⊆ Finset.range N → Integrable (fun a => a J) μ →\n      uStatistic J.val.card N =ᵐ[μ] μ[fun a => a J | exchangeableAt N]",
+      "signature_token_sha256": "12c929185d1e98c6fa3ab6d215f8af2bd1b4d64b07d1ead83624b5e22c275031",
+      "challenge": "comparators/PaperComparator/Arrays/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Arrays.proposition2_7",
+      "signature": "theorem proposition2_7 :\n  ∀ (k : ℕ) (μ : Measure (Array k ℝ)) [IsProbabilityMeasure μ],\n    IsExchangeable μ → ∀ (J : Index k) (p : ℝ), 1 ≤ p →\n      MemLp (fun a => a J) (ENNReal.ofReal p) μ →\n      (∀ᵐ a ∂μ, Tendsto (fun N => scaledUStatistic J.val.card N a) atTop\n        (𝓝 (condLimit μ J a))) ∧\n      TendstoLp μ p (scaledUStatistic J.val.card) (condLimit μ J)",
+      "signature_token_sha256": "f5f9d67bfae9acc2774f8c8a5ce5b703e035662a952861c7da902f1d9c660f33",
+      "challenge": "comparators/PaperComparator/Arrays/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Arrays.proposition2_8",
+      "signature": "theorem proposition2_8 :\n  ∀ (k l : ℕ) (μ : Measure (Array k ℝ)) [IsProbabilityMeasure μ],\n    IsExchangeable μ → ∀ (J : Fin l → Index k) (r : Fin l → ℝ),\n      (∀ j, 0 < r j) →\n      (∀ j, MemLp (fun a => a (J j)) (ENNReal.ofReal (max 1 (∑ j, r j))) μ) →\n      (∀ N, Integrable (mixedAbsProduct r (fun j => uStatistic (J j).val.card N)) μ) ∧\n      Integrable (mixedAbsProduct r (fun j => condLimit μ (J j))) μ ∧\n      Tendsto (fun N => ∫ a, mixedAbsProduct r (fun j => uStatistic (J j).val.card N) a ∂μ)\n        atTop (𝓝 (∫ a, mixedAbsProduct r (fun j => condLimit μ (J j)) a ∂μ))",
+      "signature_token_sha256": "2e6fc5e0194ae63fadc500496719777d7c2c173af8f6830ae7f8f64cb96081ec",
+      "challenge": "comparators/PaperComparator/Arrays/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Arrays.proposition2_9",
+      "signature": "theorem proposition2_9 :\n  ∀ (k l : ℕ) (μ : Measure (Array k ℝ)) [IsProbabilityMeasure μ],\n    IsExchangeable μ → ∀ (I : Fin l → Index k) (h : Fin l → ℕ),\n      0 < ∑ j, h j →\n      (∀ j, MemLp (fun a => a (I j)) (∑ j, (h j : ℝ≥0∞)) μ) →\n      ∀ (J : (Σ j : Fin l, Fin (h j)) → Index k),\n        Pairwise (fun i j => Disjoint (J i).val (J j).val) →\n        (∀ j, (J j).val.card = (I j.1).val.card) →\n        Integrable (fun a => ∏ j, (condLimit μ (I j) a) ^ h j) μ ∧\n        Integrable (fun a => ∏ j, a (J j)) μ ∧\n        (∫ a, ∏ j, (condLimit μ (I j) a) ^ h j ∂μ) = ∫ a, ∏ j, a (J j) ∂μ",
+      "signature_token_sha256": "69c977f0b74d7c2987d5d9f087dc423ca5f9ef70e1d61d35150a49d2b6eb93cb",
+      "challenge": "comparators/PaperComparator/Arrays/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Arrays.proposition2_11",
+      "signature": "theorem proposition2_11 :\n  ∀ (μ : Measure InfiniteHermitian) [IsProbabilityMeasure μ], IsPermutationInvariant μ →\n    (∀ (d : ℕ) (p : ℝ), 0 < d → 1 ≤ p →\n      MemLp (fun H => (corner d H).det.re) (ENNReal.ofReal p) μ →\n      (∀ᵐ H ∂μ, Tendsto (fun N => scaledElementaryOfCorner N d H) atTop\n        (𝓝 (symmetricLimit μ d H))) ∧\n      TendstoLp μ p (fun N => scaledElementaryOfCorner N d) (symmetricLimit μ d)) ∧\n    (∀ (l : ℕ) (d : Fin l → ℕ) (r : Fin l → ℝ),\n      (∀ j, 0 < d j ∧ 0 < r j) →\n      (∀ j, MemLp (fun H => (corner (d j) H).det.re)\n        (ENNReal.ofReal (max 1 (∑ j, r j))) μ) →\n      (∀ N, Integrable (mixedAbsProduct r (fun j => scaledElementaryOfCorner N (d j))) μ) ∧\n      Integrable (mixedAbsProduct r (fun j => symmetricLimit μ (d j))) μ ∧\n      Tendsto (fun N => ∫ H, mixedAbsProduct r (fun j => scaledElementaryOfCorner N (d j)) H ∂μ)\n        atTop (𝓝 (∫ H, mixedAbsProduct r (fun j => symmetricLimit μ (d j)) H ∂μ)))",
+      "signature_token_sha256": "41ddae959a28df75e0a92853867b7d4c205163721ab65624380bae5adc5da870",
+      "challenge": "comparators/PaperComparator/Arrays/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Arrays.theorem1_7",
+      "signature": "theorem theorem1_7 :\n  ∀ (μ : Measure InfiniteHermitian) [IsProbabilityMeasure μ],\n    IsPermutationInvariant μ → ∀ (m : ℕ) (p : ℝ), 1 ≤ p →\n      (∀ d, 0 < d → d ≤ m →\n        MemLp (fun H => (corner d H).det.re) (ENNReal.ofReal p) μ) →\n      ∃ a : ℕ → InfiniteHermitian → ℝ,\n        (∀ d, 0 < d → d ≤ m →\n          (∀ᵐ H ∂μ, Tendsto (fun N => coefficient N d H) atTop (𝓝 (a d H))) ∧\n          TendstoLp μ p (fun N => coefficient N d) (a d)) ∧\n        (∀ r : Fin m → ℝ, (∀ j, 0 ≤ r j) → (∑ j, r j) = p →\n          (∀ N, Integrable (mixedAbsProduct r (fun j => coefficient N (j.val + 1))) μ) ∧\n          Integrable (mixedAbsProduct r (fun j => a (j.val + 1))) μ ∧\n          Tendsto (fun N => ∫ H, mixedAbsProduct r (fun j => coefficient N (j.val + 1)) H ∂μ)\n            atTop (𝓝 (∫ H, mixedAbsProduct r (fun j => a (j.val + 1)) H ∂μ))) ∧\n        (∀ (l : ℕ) (d r : Fin l → ℕ), StrictAnti d →\n          (∀ j, 0 < d j ∧ d j ≤ m ∧ 0 < r j) →\n          ((∑ j, r j : ℕ) : ℝ) ≤ p →\n          let L := ∑ j, r j * d j\n          (∀ n, Integrable (fun H => ∏ j, coefficient n (d j) H ^ r j) μ) ∧\n          Integrable (fun H => ∏ j, a (d j) H ^ r j) μ ∧\n          (∫ H, ∏ j, a (d j) H ^ r j ∂μ) =\n            (∑ n ∈ Finset.range (L + 1), (-1 : ℝ) ^ (n + L) * (L.choose n : ℝ) *\n              (n : ℝ) ^ L * (∫ H, ∏ j, coefficient n (d j) H ^ r j ∂μ)) /\n                (L.factorial : ℝ))",
+      "signature_token_sha256": "8e9a2922f20e0b92ac1146a2842a5daef6bd1593ffc265cc951e61dfb76bfb3c",
+      "challenge": "comparators/PaperComparator/Arrays/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Arrays.proposition2_12_rank_family",
+      "signature": "theorem proposition2_12_rank_family\n    (μ : Measure InfiniteHermitian) [IsProbabilityMeasure μ] (hμ : IsPermutationInvariant μ)\n    {l : ℕ} (d r : Fin l → ℕ) (hr : 0 < ∑ j, r j) (hd : ∀ j, 0 < d j)\n    (hdet : ∀ j, MemLp (fun H => (corner (d j) H).det.re) (∑ j, (r j : ℝ≥0∞)) μ) :\n    let L := ∑ j, r j * d j\n    (∀ N, Integrable (fun H => ∏ j, elementaryOfCorner N (d j) H ^ r j) μ) ∧\n    Integrable (fun H => ∏ j, symmetricLimit μ (d j) H ^ r j) μ ∧\n    (∫ H, ∏ j, symmetricLimit μ (d j) H ^ r j ∂μ) =\n      (∏ j, ((d j).factorial : ℝ) ^ r j) / (L.factorial : ℝ) *\n        ∑ N ∈ Finset.range (L + 1), (-1 : ℝ) ^ (N + L) * (L.choose N : ℝ) *\n          (∫ H, ∏ j, elementaryOfCorner N (d j) H ^ r j ∂μ)",
+      "signature_token_sha256": "c2d2458e9782c674219d82346d93da5fa8a880318ddf8071bb02de6cf6829acc",
+      "challenge": "comparators/PaperComparator/Arrays/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Arrays.ofReal_coefficient",
+      "signature": "theorem ofReal_coefficient (N d : ℕ) (H : InfiniteHermitian) :\n    (coefficient N d H : ℂ) = (reverseCharacteristic N H).coeff d",
+      "signature_token_sha256": "2d6e5867a8aaf908cb34b07ac7a1079272376f080ed08444645ef40811c54cf1",
+      "challenge": "comparators/PaperComparator/Arrays/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.huaPickrellPowerSumsExist",
+      "signature": "theorem huaPickrellPowerSumsExist :\n  ∀ (s : ℝ) (hs : 0 ≤ s),\n    ∀ᵐ C ∂(pointLaw s hs).toMeasure,\n      Tendsto C.cutoffSum atTop (𝓝 (q 1 C)) ∧\n      ∀ n : ℕ, 2 ≤ n → Summable (fun x : C.points => |(x.val : ℝ) ^ n|)",
+      "signature_token_sha256": "e075048bbea53a022cc1537d41232a4ea56d160b00cb167bd81f549c1c2d31fd",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.finiteNormalization",
+      "signature": "theorem finiteNormalization :\n  ∀ (N : ℕ) (s : ℂ), -(1 / 2 : ℝ) < s.re →\n    Integrable (weight N s) ∧ (∫ x, weight N s x) = normalizer N s ∧ normalizer N s ≠ 0",
+      "signature_token_sha256": "94651e24ebdbcc3dd50de1459edd5d8ba71c637d9bb63ddc3fd5a0c6da7fbaa2",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.theorem1_4",
+      "signature": "theorem theorem1_4 :\n  ∀ (k : ℕ) (n : Fin k → ℕ) (h : Fin k → ℝ), StrictAnti n → (∀ j, 0 ≤ h j) →\n    ∀ hs : 0 < ∑ j, h j,\n      let s := ∑ j, h j\n      let w := 2 * ∑ j, h j * (n j : ℝ)\n      let a := (JointMoments.barnesG (s + 1)) ^ 2 / JointMoments.barnesG (2 * s + 1) *\n        (2 : ℝ) ^ (-w)\n      let μ := (pointLaw s hs.le).toMeasure\n      (∀ N, Integrable (fun A => ∏ j, |iteratedDeriv (n j) (z A) 0| ^ (2 * h j))\n          (JointMoments.unitaryHaar N)) ∧\n      (∀ N, Integrable (fun A => ∏ j, ‖iteratedDeriv (n j) (v A) 0‖ ^ (2 * h j))\n          (JointMoments.unitaryHaar N)) ∧\n      Integrable (fun C => ∏ j, |Y (n j) C| ^ (2 * h j)) μ ∧\n      Integrable (fun C => ∏ j, ‖twistedY (n j) C‖ ^ (2 * h j)) μ ∧\n      Tendsto (fun N : ℕ => haarZMoment N n h / (N : ℝ) ^ (s ^ (2 : ℕ) + w)) atTop\n        (𝓝 (a * ∫ C, ∏ j, |Y (n j) C| ^ (2 * h j) ∂μ)) ∧\n      Tendsto (fun N : ℕ => haarVMoment N n h / (N : ℝ) ^ (s ^ (2 : ℕ) + w)) atTop\n        (𝓝 (a * ∫ C, ∏ j, ‖twistedY (n j) C‖ ^ (2 * h j) ∂μ))",
+      "signature_token_sha256": "9c2c2bc5e7d4551c130f08ef8862e391cf09e52c2ac72b5d725a8ad2906ed4f5",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.theorem1_5",
+      "signature": "theorem theorem1_5 :\n  ∀ (k : ℕ) (n r : Fin k → ℕ), 0 < k → StrictAnti n → (∀ j, 0 < r j) →\n    let R : ℕ := ∑ j, r j\n    let L : ℕ := ∑ j, r j * n j\n    (∀ (s : ℝ) (_hs : ((R : ℝ) - 1) / 2 < s) (hs0 : 0 ≤ s),\n      (∀ N, Integrable (fun x => ∏ j, elementary (n j) x ^ r j) (finiteLaw N s)) ∧\n      Integrable (fun C => ∏ j, Y (n j) C ^ r j) (pointLaw s hs0).toMeasure ∧\n      signedMoment n r s hs0 =\n        (∏ j, ((n j).factorial : ℝ) ^ r j) / (L.factorial : ℝ) *\n          ∑ N ∈ Finset.range (L + 1), (-1 : ℝ) ^ N * (L.choose N : ℝ) *\n            (∫ x, ∏ j, elementary (n j) x ^ r j ∂finiteLaw N s)) ∧\n    (∃ P Q : ℝ[X], ∀ (s : ℝ) (_hs : ((R : ℝ) - 1) / 2 < s) (hs0 : 0 ≤ s),\n      Q.eval s ≠ 0 ∧ signedMoment n r s hs0 = P.eval s / Q.eval s)",
+      "signature_token_sha256": "a3c4eaab3f864e84ff8ecdd9e31c65667b64110876bca5d9cb92e1a09a137164",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.theorem1_9",
+      "signature": "theorem theorem1_9 :\n  ∀ (k : ℕ) (n : Fin (k - 1) → ℕ), 2 ≤ k → 0 < totalMultiplicity n →\n    let W := weightedDegree n\n    let D := maxDeriv n\n    ∃ P : Fin (D + 1) → FiniteCoefficients,\n      (∀ m, (P m).natDegree ≤ W - 1) ∧\n      (∀ m a, ((P m).coeff a).natDegree ≤ D) ∧\n      (∀ m a b, (((P m).coeff a).coeff b).natDegree ≤ D) ∧\n      ∀ (N : ℕ) (s : ℂ), 0 < N → ((W : ℝ) - 1) / 2 < s.re →\n        (∀ t, Integrable (fun x => shiftedObservable n t x * weight N s x)) ∧\n        RepresentsFromRight (shiftedFiniteMoment n N s)\n          (differentialQuotient W D (fun m => evalFiniteCoefficients (P m) N s) (finitePhi N s))",
+      "signature_token_sha256": "43060792fa13ab9ac41c3ee2ceadddb62590f99789f52703e2e6d78cef786e34",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.theorem1_11",
+      "signature": "theorem theorem1_11 :\n  ∀ (k : ℕ) (n : Fin (k - 1) → ℕ), 2 ≤ k → 0 < totalMultiplicity n →\n    let W := weightedDegree n\n    let D := maxDeriv n\n    ∃ P : Fin (D + 1) → Polynomial (Polynomial ℂ),\n      (∀ m, (P m).natDegree ≤ D - 1) ∧\n      (∀ m a, ((P m).coeff a).natDegree ≤ D) ∧\n      ∀ (s : ℝ) (_ : ((W : ℝ) - 1) / 2 < s) (hs : 0 ≤ s),\n        (∀ t, Integrable (limitObservable n t) (pointLaw s hs).toMeasure) ∧\n        RepresentsFromRight (limitingMoment n s hs)\n          (differentialQuotient W D\n            (fun m t => (P m).eval₂ (Polynomial.evalRingHom (s : ℂ)) (t : ℂ)) (limitPhi s hs))",
+      "signature_token_sha256": "ce83bd91d55cce432ebd218dacbd7bc9fad2023cab550bcd4db6f5895ccbbccd",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.corollary1_6",
+      "signature": "theorem corollary1_6 (s : ℝ) (hs : 1/2 < s) (n : ℕ) :\n    let μ := (Proposal.pointLaw s (by linarith : 0 ≤ s)).toMeasure\n    (∫ C, |Proposal.Y n C|^2 ∂μ) = AnalyticDefinitions.huaPickrellPrintedUntwistedMoment s n ∧\n      (∫ C, ‖Proposal.twistedY n C‖^2 ∂μ) = AnalyticDefinitions.huaPickrellPrintedTwistedMoment s n ∧\n      0 < μ {C | 0 < ‖Proposal.twistedY n C‖} ∧ 0 < μ {C | 0 < |Proposal.Y n C|}",
+      "signature_token_sha256": "5a8159d5cc9c070bb570f45f818298ea4e2d795f3fe29cad11a7596be991e7df",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.proposition1_10",
+      "signature": "theorem proposition1_10 (N : ℕ) (s : ℝ) (hs : 1/2 < s) :\n    Proposal.haarZMoment N ![2, 0] ![1, s-1] =\n      Proposal.haarZMoment N (fun _ : Fin 1 => 0) (fun _ => s) / 16 *\n        AnalyticDefinitions.finiteSecondDerivativeFactor N s",
+      "signature_token_sha256": "432e3bdb0775c609617e7fd87823d3b957bb2c50ba0c8095e9e5f9642a3d6678",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.limitingSecondPowerFourier_representsFromRight",
+      "signature": "theorem limitingSecondPowerFourier_representsFromRight (s : ℝ) (hs : 0 ≤ s)\n    (h : (1/2 : ℝ) < s) :\n    Proposal.RepresentsFromRight (AnalyticDefinitions.limitingSecondPowerFourier s hs 1)\n      (fun t => -(2 * (s : ℂ)) / (t : ℂ) * deriv (Proposal.limitPhi s hs) t)",
+      "signature_token_sha256": "23584cb31b4cd557cbae868467e5976deb4ce986710fded185a79fc4fb41db4b",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.limitingSecondPowerSqFourier_representsFromRight",
+      "signature": "theorem limitingSecondPowerSqFourier_representsFromRight (s : ℝ) (hs : 0 ≤ s)\n    (h : (3/2 : ℝ) < s) :\n    Proposal.RepresentsFromRight (AnalyticDefinitions.limitingSecondPowerFourier s hs 2)\n      (fun t => (4*(s : ℂ)^2+2)/(t : ℂ)^2 * iteratedDeriv 2 (Proposal.limitPhi s hs) t -\n        12*(s : ℂ)^2/(t : ℂ)^3 * deriv (Proposal.limitPhi s hs) t -\n        2/(t : ℂ)^2 * Proposal.limitPhi s hs t)",
+      "signature_token_sha256": "5f1f9a43e47cda3a00a5d3e32b83bc5856843af7cfe1fd6f6cc487e3fd3672f3",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.proposal_integral_q_two",
+      "signature": "theorem proposal_integral_q_two (s : ℝ) (hs : 0 ≤ s) (h : 1/2 < s) :\n    Integrable (fun C => Proposal.q 2 C) (Proposal.pointLaw s hs).toMeasure ∧\n      (∫ C, Proposal.q 2 C ∂(Proposal.pointLaw s hs).toMeasure) =\n        2*s * (∫ C, Proposal.q 1 C ^ 2 ∂(Proposal.pointLaw s hs).toMeasure) ∧\n      (∫ C, Proposal.q 2 C ∂(Proposal.pointLaw s hs).toMeasure) =\n        2*s / (4*s^2-1)",
+      "signature_token_sha256": "983966e0868675266ed70f0e482fff2988cdd737538c2d1ed0ba7afed5f53ece",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.corollary1_13",
+      "signature": "theorem corollary1_13 (s : ℕ) (hs : 2 ≤ s) (p : ℝ) (hp : 0 < p) (hp₂ : p < 2) :\n    AnalyticDefinitions.fractionalSecondPowerMoment s p =\n      ENNReal.ofReal (AnalyticDefinitions.fractionalCosineConstant p) * AnalyticDefinitions.fractionalSecondPowerIntegral s p ∧\n    (AnalyticDefinitions.fractionalSecondPowerMoment s p < ⊤ ↔ 3 ≤ s ∨ (s = 2 ∧ p < 1)) ∧\n    (AnalyticDefinitions.fractionalSecondPowerIntegral s p < ⊤ ↔ 3 ≤ s ∨ (s = 2 ∧ p < 1))",
+      "signature_token_sha256": "b88fa954a7a4a63cd73faeeda80c8b4eee1a1b8345fb86cee203cb17e4a0173c",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.sectionFourFiniteTau_painleveV",
+      "signature": "theorem sectionFourFiniteTau_painleveV (N : ℕ) (hN : 0 < N)\n    (s : ℝ) (hs : -(1/2 : ℝ) < s) {t : ℝ} (ht : t ≠ 0) :\n    AnalyticDefinitions.scaledSigmaPainleveV s (N : ℝ)⁻¹ (AnalyticDefinitions.sectionFourFiniteTau N s) t",
+      "signature_token_sha256": "503a42e74c373d6ede599387b439fc858c4569292d6577069d559e472be2bc7b",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.sectionFourLimitTau_painleveIII",
+      "signature": "theorem sectionFourLimitTau_painleveIII (s : ℝ) (hs : 0 ≤ s) :\n    (∀ t : ℝ, t ≠ 0 → AnalyticAt ℝ (AnalyticDefinitions.sectionFourLimitTau s hs) t ∧\n      AnalyticDefinitions.SigmaPainleveIII s (AnalyticDefinitions.sectionFourLimitTau s hs) t) ∧\n      (0 < s → ContinuousAt (AnalyticDefinitions.sectionFourLimitTau s hs) 0 ∧ AnalyticDefinitions.sectionFourLimitTau s hs 0 = 0) ∧\n      (1/2 < s → HasDerivAt (AnalyticDefinitions.sectionFourLimitTau s hs) 0 0)",
+      "signature_token_sha256": "18ee04563872fe374f39f05d3d3dbfe9322e3befe41e785d0ef1968f7b837cc5",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "PaperComparator.Analytic.proposal_limitPhi_integer_besselSeries",
+      "signature": "theorem proposal_limitPhi_integer_besselSeries (s : ℕ) (hs : 0 < s) (t : ℝ) :\n    Proposal.limitPhi (s : ℝ) (Nat.cast_nonneg s) t =\n      (((-1 : ℝ) ^ (s * (s - 1) / 2) * Real.exp (-|t|) /\n        JointMoments.barnesConstant (s : ℝ)) *\n        (Matrix.of (fun j k : Fin s => AnalyticDefinitions.modifiedBesselSeries\n          (j.val + k.val + 1) (2 * |t|))).det : ℝ)",
+      "signature_token_sha256": "5c0a899237f4eb036c47ed8be1bc4f695d464932406794dc02f471fc5c7f5912",
+      "challenge": "comparators/PaperComparator/Analytic/Challenge.lean",
+      "proof_status": "historically verified",
+      "external_mathematical_hypotheses": []
+    }
+  ]
+}

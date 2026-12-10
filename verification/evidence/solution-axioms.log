@@ -1,0 +1,32 @@
+'PaperComparator.Arrays.theorem2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Arrays.lemma2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Arrays.proposition2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Arrays.uStatistic_ae_eq_condExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Arrays.proposition2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Arrays.proposition2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Arrays.proposition2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Arrays.proposition2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Arrays.theorem1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Arrays.proposition2_12_rank_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Arrays.ofReal_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Analytic.huaPickrellPowerSumsExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Analytic.finiteNormalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Analytic.theorem1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Analytic.theorem1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Analytic.theorem1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Analytic.theorem1_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Analytic.corollary1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Analytic.proposition1_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Analytic.limitingSecondPowerFourier_representsFromRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PaperComparator.Analytic.limitingSecondPowerSqFourier_representsFromRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PaperComparator.Analytic.proposal_integral_q_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Analytic.corollary1_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Analytic.sectionFourFiniteTau_painleveV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Analytic.sectionFourLimitTau_painleveIII' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperComparator.Analytic.proposal_limitPhi_integer_besselSeries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

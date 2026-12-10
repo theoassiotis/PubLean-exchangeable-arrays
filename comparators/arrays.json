@@ -1,0 +1,22 @@
+{
+  "challenge_module": "PaperComparator.Arrays.Challenge",
+  "solution_module": "PaperComparator.Arrays.Solution",
+  "theorem_names": [
+    "PaperComparator.Arrays.theorem2_3",
+    "PaperComparator.Arrays.lemma2_5",
+    "PaperComparator.Arrays.proposition2_6",
+    "PaperComparator.Arrays.uStatistic_ae_eq_condExp",
+    "PaperComparator.Arrays.proposition2_7",
+    "PaperComparator.Arrays.proposition2_8",
+    "PaperComparator.Arrays.proposition2_9",
+    "PaperComparator.Arrays.proposition2_11",
+    "PaperComparator.Arrays.theorem1_7",
+    "PaperComparator.Arrays.proposition2_12_rank_family",
+    "PaperComparator.Arrays.ofReal_coefficient"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
