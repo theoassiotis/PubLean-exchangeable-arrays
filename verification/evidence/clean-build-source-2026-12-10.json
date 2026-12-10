@@ -1,0 +1,343 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "source_commit": "903cb7e0ea835679b2d2a48215767cb003ab63f2",
+  "paper_version": "2407.19233v3",
+  "mathematical_source_sha256": "c505a4ae9f2b6def35fd48d0b11b76b7dbf42b5d41dd4989f993a18c100957c7",
+  "lean_version": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "lake_version": "5.0.0-src+eb6cafb",
+  "platform": "x86_64 Linux",
+  "build_scope": "Fresh compilation of the project and required vendored companion modules in a separate clone of the uploaded source commit; cached public dependencies were reused.",
+  "preconditions": {
+    "initial_project_build_directory_absent": true,
+    "initial_vendor_build_directories_absent": true,
+    "public_package_copies": "Separate copies of the nine public packages, with pinned Git revisions and clean tracked sources verified. Public compiled artifacts were retained.",
+    "shared_private_artifacts_used": false
+  },
+  "concurrency": {
+    "logical_cpus": 2,
+    "LEAN_NUM_THREADS": "2"
+  },
+  "production_build": {
+    "command": [
+      "timeout",
+      "140m",
+      "taskset",
+      "--cpu-list",
+      "<two available CPUs>",
+      "lake",
+      "build"
+    ],
+    "start_utc": "2026-12-10T12:45:08Z",
+    "last_log_write_utc": "2026-12-10T13:49:20.485611+00:00",
+    "reported_build_exit_status": 0,
+    "jobs": 5977,
+    "result": "Build completed successfully",
+    "launcher_exit_status": 1,
+    "launcher_note": "The initial command launcher returned 1 after printing build exit 0. The build log reports success; a separate cached default-build invocation subsequently returned 0."
+  },
+  "follow_up_commands": [
+    {
+      "stage": "lightweight-before",
+      "command": [
+        "python3",
+        "-B",
+        "verification/check.py"
+      ],
+      "start_utc": "2026-12-10T13:49:33.446792+00:00",
+      "end_utc": "2026-12-10T13:49:59.542286+00:00",
+      "duration_seconds": 26.096,
+      "exit_status": 0
+    },
+    {
+      "stage": "solutions-build",
+      "command": [
+        "lake",
+        "build",
+        "+PaperComparator.Arrays.Solution",
+        "+PaperComparator.Analytic.Solution"
+      ],
+      "start_utc": "2026-12-10T13:49:59.543362+00:00",
+      "end_utc": "2026-12-10T13:50:17.612375+00:00",
+      "duration_seconds": 18.069,
+      "exit_status": 0
+    },
+    {
+      "stage": "solution-axioms",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "verification/Check.lean"
+      ],
+      "start_utc": "2026-12-10T13:50:17.612858+00:00",
+      "end_utc": "2026-12-10T13:50:22.295238+00:00",
+      "duration_seconds": 4.682,
+      "exit_status": 0
+    },
+    {
+      "stage": "cached-build-confirmation",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "start_utc": "2026-12-10T13:50:36.072540+00:00",
+      "end_utc": "2026-12-10T13:50:39.379645+00:00",
+      "duration_seconds": 3.307,
+      "exit_status": 0
+    }
+  ],
+  "source_validation": {
+    "source_commit": "903cb7e0ea835679b2d2a48215767cb003ab63f2",
+    "tracked_files": 2937,
+    "byte_exact": true,
+    "public_dependencies": [
+      {
+        "name": "mathlib",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "tracked_source_clean": true
+      },
+      {
+        "name": "plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "tracked_source_clean": true
+      },
+      {
+        "name": "LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "tracked_source_clean": true
+      },
+      {
+        "name": "importGraph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "tracked_source_clean": true
+      },
+      {
+        "name": "proofwidgets",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "tracked_source_clean": true
+      },
+      {
+        "name": "aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07",
+        "tracked_source_clean": true
+      },
+      {
+        "name": "Qq",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "tracked_source_clean": true
+      },
+      {
+        "name": "batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "tracked_source_clean": true
+      },
+      {
+        "name": "Cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "tracked_source_clean": true
+      }
+    ]
+  },
+  "build_validation": {
+    "lean_search_path": [
+      ".lake/packages/Cli/.lake/build/lib/lean",
+      ".lake/packages/batteries/.lake/build/lib/lean",
+      ".lake/packages/Qq/.lake/build/lib/lean",
+      ".lake/packages/aesop/.lake/build/lib/lean",
+      ".lake/packages/proofwidgets/.lake/build/lib/lean",
+      ".lake/packages/importGraph/.lake/build/lib/lean",
+      ".lake/packages/LeanSearchClient/.lake/build/lib/lean",
+      ".lake/packages/plausible/.lake/build/lib/lean",
+      ".lake/packages/mathlib/.lake/build/lib/lean",
+      "vendor/cauchyMoments/.lake/build/lib/lean",
+      "vendor/jointMoments/.lake/build/lib/lean",
+      "vendor/leanISDE/.lake/build/lib/lean",
+      "vendor/distinguishedPainleve/.lake/build/lib/lean",
+      "vendor/SineBetaBKT/.lake/build/lib/lean",
+      "vendor/lean-inverse-Wishart/.lake/build/lib/lean",
+      "vendor/orbitalBetaRandomEntireCompat/.lake/build/lib/lean",
+      "vendor/huaPickrellDiffusions/.lake/build/lib/lean",
+      "vendor/leanInterlacingDiffusions/.lake/build/lib/lean",
+      "vendor/lean-orbital-beta/.lake/build/lib/lean",
+      "vendor/matrixBougerol/.lake/build/lib/lean",
+      "vendor/laguerrePilot/.lake/build/lib/lean",
+      ".lake/build/lib/lean",
+      "<Lean 4.35.0 standard library>"
+    ],
+    "project_mathematical_modules": 154,
+    "vendored_compiled_modules": {
+      "SineBetaBKT": 1,
+      "cauchyMoments": 110,
+      "distinguishedPainleve": 32,
+      "huaPickrellDiffusions": 121,
+      "jointMoments": 49,
+      "laguerrePilot": 438,
+      "lean-inverse-Wishart": 11,
+      "lean-orbital-beta": 262,
+      "leanISDE": 291,
+      "leanInterlacingDiffusions": 56,
+      "matrixBougerol": 179,
+      "orbitalBetaRandomEntireCompat": 29
+    },
+    "build_tracked_sources_unchanged": true
+  },
+  "axiom_validation": {
+    "targets": 26,
+    "policy": "only propext, Classical.choice, Quot.sound",
+    "axioms": {
+      "PaperComparator.Analytic.corollary1_13": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Analytic.corollary1_6": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Analytic.finiteNormalization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Analytic.huaPickrellPowerSumsExist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Analytic.limitingSecondPowerFourier_representsFromRight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Analytic.limitingSecondPowerSqFourier_representsFromRight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Analytic.proposal_integral_q_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Analytic.proposal_limitPhi_integer_besselSeries": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Analytic.proposition1_10": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Analytic.sectionFourFiniteTau_painleveV": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Analytic.sectionFourLimitTau_painleveIII": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Analytic.theorem1_11": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Analytic.theorem1_4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Analytic.theorem1_5": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Analytic.theorem1_9": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Arrays.lemma2_5": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Arrays.ofReal_coefficient": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Arrays.proposition2_11": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Arrays.proposition2_12_rank_family": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Arrays.proposition2_6": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Arrays.proposition2_7": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Arrays.proposition2_8": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Arrays.proposition2_9": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Arrays.theorem1_7": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Arrays.theorem2_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PaperComparator.Arrays.uStatistic_ae_eq_condExp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "not_run": [
+    "New comparator execution",
+    "New standalone proof export",
+    "New independent kernel checker",
+    "GitHub Actions"
+  ],
+  "evidence": [
+    {
+      "file": "clean-build-2026-12-10.log",
+      "raw_log_sha256": "989c2ca94cd591bc30a2dc573cf718f6e08d5a6db8deb6639cbd8882e5f85d31",
+      "public_copy_sha256": "586067c7a03589baab9e071e965e4e2bb17f16f26414fc800ad5bb22653eb7c8",
+      "transformation": "Only Built-module outcome lines and the final success line are selected. Warning bodies and other messages are omitted."
+    },
+    {
+      "file": "clean-build-axioms-2026-12-10.log",
+      "raw_log_sha256": "f7f7caaff725a234843e5944bbc3966b8fd9bc9b1a29446581f1b4cbd4188bcc",
+      "public_copy_sha256": "f7f7caaff725a234843e5944bbc3966b8fd9bc9b1a29446581f1b4cbd4188bcc",
+      "transformation": "None; byte-identical copy of the declaration and axiom consumer output."
+    }
+  ],
+  "historical_evidence": "The six pre-existing evidence files remain byte-identical to the source commit. The older source-binding.json limitation describes that historical packaging stage; the present compilation record supersedes only its clean-build limitation. Comparator checks have not been rerun."
+}

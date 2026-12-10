@@ -36,7 +36,7 @@ The comparator commands require Linux and Bubblewrap.
 bash scripts/verify-comparator.sh
 ```
 
-The [verification guide](VERIFICATION.md) specifies the commands and their scope. The [verification report](VERIFICATION_REPORT.md) distinguishes archived proof checks from the source and packaging checks for this snapshot. The 26 comparator statements cover the principal results and selected applications. Broader auxiliary statements and limitations are listed in the correspondence table.
+The [verification guide](VERIFICATION.md) specifies the commands and their scope. The [verification report](VERIFICATION_REPORT.md) distinguishes the fresh Cloud compilation from archived comparator checks and source-preservation checks. The 26 comparator statements cover the principal results and selected applications. Broader auxiliary statements and limitations are listed in the correspondence table.
 
 The mathematical library is exposed through `ExchangeableArrays`, `ExchangeableArrays.ConfigurationApplications` and `ExchangeableArrays.HaarAsymptoticNormalization`. Comparator proof placeholders are confined to the challenge files and are excluded from the ordinary library build.
 

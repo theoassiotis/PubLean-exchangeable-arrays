@@ -1,0 +1,356 @@
+PaperComparator.Arrays.theorem2_3.{u} (k : ℕ) (_hk : 1 ≤ k) (V : Type u) [MeasurableSpace V] [StandardBorelSpace V]
+  (μ : MeasureTheory.Measure (ExchangeableArrays.Array k V)) [MeasureTheory.IsProbabilityMeasure μ] :
+  ExchangeableArrays.IsExchangeable μ →
+    ∀ (J : ℕ → ExchangeableArrays.Index k),
+      (Pairwise fun i j => Disjoint ↑(J i) ↑(J j)) →
+        ProbabilityTheory.iCondIndepFun ExchangeableArrays.exchangeableSigma ⋯ (fun i a => a (J i)) μ
+'PaperComparator.Arrays.theorem2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Arrays.lemma2_5.{u} (k : ℕ) (V : Type u) [MeasurableSpace V] [StandardBorelSpace V]
+  (μ : MeasureTheory.Measure (ExchangeableArrays.Array k V)) [MeasureTheory.IsProbabilityMeasure μ] :
+  ExchangeableArrays.IsExchangeable μ →
+    ∀ (c : ℕ → ℕ) (J : ℕ → ExchangeableArrays.Index k),
+      c 0 = 0 →
+        StrictMono c →
+          (∀ (j : ℕ), ↑(J j) = Finset.Ico (c j) (c (j + 1))) →
+            ProbabilityTheory.iCondIndepFun ExchangeableArrays.tailSigma ⋯ (fun i a => a (J i)) μ
+'PaperComparator.Arrays.lemma2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Arrays.proposition2_6.{u} (k : ℕ) (V : Type u) [MeasurableSpace V]
+  (μ : MeasureTheory.Measure (ExchangeableArrays.Array k V)) [MeasureTheory.IsProbabilityMeasure μ] :
+  ExchangeableArrays.IsExchangeable μ →
+    ∀ (A : Set (ExchangeableArrays.Array k V)), MeasurableSet A → ∃ B, MeasurableSet B ∧ A =ᵐ[μ] B
+'PaperComparator.Arrays.proposition2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Arrays.uStatistic_ae_eq_condExp (k : ℕ) (μ : MeasureTheory.Measure (ExchangeableArrays.Array k ℝ))
+  [MeasureTheory.IsProbabilityMeasure μ] :
+  ExchangeableArrays.IsExchangeable μ →
+    ∀ (N : ℕ) (J : ExchangeableArrays.Index k),
+      ↑J ⊆ Finset.range N →
+        MeasureTheory.Integrable (fun a => a J) μ →
+          ExchangeableArrays.uStatistic (↑J).card N =ᵐ[μ] μ[fun a => a J | ExchangeableArrays.exchangeableAt N]
+'PaperComparator.Arrays.uStatistic_ae_eq_condExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Arrays.proposition2_7 (k : ℕ) (μ : MeasureTheory.Measure (ExchangeableArrays.Array k ℝ))
+  [MeasureTheory.IsProbabilityMeasure μ] :
+  ExchangeableArrays.IsExchangeable μ →
+    ∀ (J : ExchangeableArrays.Index k) (p : ℝ),
+      1 ≤ p →
+        MeasureTheory.MemLp (fun a => a J) (ENNReal.ofReal p) μ →
+          (∀ᵐ (a : ExchangeableArrays.Array k ℝ) ∂μ,
+              Filter.Tendsto (fun N => ExchangeableArrays.scaledUStatistic (↑J).card N a) Filter.atTop
+                (nhds (ExchangeableArrays.condLimit μ J a))) ∧
+            ExchangeableArrays.TendstoLp μ p (ExchangeableArrays.scaledUStatistic (↑J).card)
+              (ExchangeableArrays.condLimit μ J)
+'PaperComparator.Arrays.proposition2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Arrays.proposition2_8 (k l : ℕ) (μ : MeasureTheory.Measure (ExchangeableArrays.Array k ℝ))
+  [MeasureTheory.IsProbabilityMeasure μ] :
+  ExchangeableArrays.IsExchangeable μ →
+    ∀ (J : Fin l → ExchangeableArrays.Index k) (r : Fin l → ℝ),
+      (∀ (j : Fin l), 0 < r j) →
+        (∀ (j : Fin l), MeasureTheory.MemLp (fun a => a (J j)) (ENNReal.ofReal (max 1 (∑ j, r j))) μ) →
+          (∀ (N : ℕ),
+              MeasureTheory.Integrable
+                (ExchangeableArrays.mixedAbsProduct r fun j => ExchangeableArrays.uStatistic (↑(J j)).card N) μ) ∧
+            MeasureTheory.Integrable
+                (ExchangeableArrays.mixedAbsProduct r fun j => ExchangeableArrays.condLimit μ (J j)) μ ∧
+              Filter.Tendsto
+                (fun N =>
+                  ∫ (a : ExchangeableArrays.Array k ℝ),
+                    ExchangeableArrays.mixedAbsProduct r (fun j => ExchangeableArrays.uStatistic (↑(J j)).card N) a ∂μ)
+                Filter.atTop
+                (nhds
+                  (∫ (a : ExchangeableArrays.Array k ℝ),
+                    ExchangeableArrays.mixedAbsProduct r (fun j => ExchangeableArrays.condLimit μ (J j)) a ∂μ))
+'PaperComparator.Arrays.proposition2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Arrays.proposition2_9 (k l : ℕ) (μ : MeasureTheory.Measure (ExchangeableArrays.Array k ℝ))
+  [MeasureTheory.IsProbabilityMeasure μ] :
+  ExchangeableArrays.IsExchangeable μ →
+    ∀ (I : Fin l → ExchangeableArrays.Index k) (h : Fin l → ℕ),
+      0 < ∑ j, h j →
+        (∀ (j : Fin l), MeasureTheory.MemLp (fun a => a (I j)) (∑ j, ↑(h j)) μ) →
+          ∀ (J : (j : Fin l) × Fin (h j) → ExchangeableArrays.Index k),
+            (Pairwise fun i j => Disjoint ↑(J i) ↑(J j)) →
+              (∀ (j : (j : Fin l) × Fin (h j)), (↑(J j)).card = (↑(I j.fst)).card) →
+                MeasureTheory.Integrable (fun a => ∏ j, ExchangeableArrays.condLimit μ (I j) a ^ h j) μ ∧
+                  MeasureTheory.Integrable (fun a => ∏ j, a (J j)) μ ∧
+                    ∫ (a : ExchangeableArrays.Array k ℝ), ∏ j, ExchangeableArrays.condLimit μ (I j) a ^ h j ∂μ =
+                      ∫ (a : ExchangeableArrays.Array k ℝ), ∏ j, a (J j) ∂μ
+'PaperComparator.Arrays.proposition2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Arrays.proposition2_11 (μ : MeasureTheory.Measure ExchangeableArrays.InfiniteHermitian)
+  [MeasureTheory.IsProbabilityMeasure μ] :
+  ExchangeableArrays.IsPermutationInvariant μ →
+    (∀ (d : ℕ) (p : ℝ),
+        0 < d →
+          1 ≤ p →
+            MeasureTheory.MemLp (fun H => (ExchangeableArrays.corner d H).det.re) (ENNReal.ofReal p) μ →
+              (∀ᵐ (H : ExchangeableArrays.InfiniteHermitian) ∂μ,
+                  Filter.Tendsto (fun N => ExchangeableArrays.scaledElementaryOfCorner N d H) Filter.atTop
+                    (nhds (ExchangeableArrays.symmetricLimit μ d H))) ∧
+                ExchangeableArrays.TendstoLp μ p (fun N => ExchangeableArrays.scaledElementaryOfCorner N d)
+                  (ExchangeableArrays.symmetricLimit μ d)) ∧
+      ∀ (l : ℕ) (d : Fin l → ℕ) (r : Fin l → ℝ),
+        (∀ (j : Fin l), 0 < d j ∧ 0 < r j) →
+          (∀ (j : Fin l),
+              MeasureTheory.MemLp (fun H => (ExchangeableArrays.corner (d j) H).det.re)
+                (ENNReal.ofReal (max 1 (∑ j, r j))) μ) →
+            (∀ (N : ℕ),
+                MeasureTheory.Integrable
+                  (ExchangeableArrays.mixedAbsProduct r fun j => ExchangeableArrays.scaledElementaryOfCorner N (d j))
+                  μ) ∧
+              MeasureTheory.Integrable
+                  (ExchangeableArrays.mixedAbsProduct r fun j => ExchangeableArrays.symmetricLimit μ (d j)) μ ∧
+                Filter.Tendsto
+                  (fun N =>
+                    ∫ (H : ExchangeableArrays.InfiniteHermitian),
+                      ExchangeableArrays.mixedAbsProduct r
+                        (fun j => ExchangeableArrays.scaledElementaryOfCorner N (d j)) H ∂μ)
+                  Filter.atTop
+                  (nhds
+                    (∫ (H : ExchangeableArrays.InfiniteHermitian),
+                      ExchangeableArrays.mixedAbsProduct r (fun j => ExchangeableArrays.symmetricLimit μ (d j)) H ∂μ))
+'PaperComparator.Arrays.proposition2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Arrays.theorem1_7 (μ : MeasureTheory.Measure ExchangeableArrays.InfiniteHermitian)
+  [MeasureTheory.IsProbabilityMeasure μ] :
+  ExchangeableArrays.IsPermutationInvariant μ →
+    ∀ (m : ℕ) (p : ℝ),
+      1 ≤ p →
+        (∀ (d : ℕ),
+            0 < d →
+              d ≤ m → MeasureTheory.MemLp (fun H => (ExchangeableArrays.corner d H).det.re) (ENNReal.ofReal p) μ) →
+          ∃ a,
+            (∀ (d : ℕ),
+                0 < d →
+                  d ≤ m →
+                    (∀ᵐ (H : ExchangeableArrays.InfiniteHermitian) ∂μ,
+                        Filter.Tendsto (fun N => ExchangeableArrays.coefficient N d H) Filter.atTop (nhds (a d H))) ∧
+                      ExchangeableArrays.TendstoLp μ p (fun N => ExchangeableArrays.coefficient N d) (a d)) ∧
+              (∀ (r : Fin m → ℝ),
+                  (∀ (j : Fin m), 0 ≤ r j) →
+                    ∑ j, r j = p →
+                      (∀ (N : ℕ),
+                          MeasureTheory.Integrable
+                            (ExchangeableArrays.mixedAbsProduct r fun j => ExchangeableArrays.coefficient N (↑j + 1))
+                            μ) ∧
+                        MeasureTheory.Integrable (ExchangeableArrays.mixedAbsProduct r fun j => a (↑j + 1)) μ ∧
+                          Filter.Tendsto
+                            (fun N =>
+                              ∫ (H : ExchangeableArrays.InfiniteHermitian),
+                                ExchangeableArrays.mixedAbsProduct r
+                                  (fun j => ExchangeableArrays.coefficient N (↑j + 1)) H ∂μ)
+                            Filter.atTop
+                            (nhds
+                              (∫ (H : ExchangeableArrays.InfiniteHermitian),
+                                ExchangeableArrays.mixedAbsProduct r (fun j => a (↑j + 1)) H ∂μ))) ∧
+                ∀ (l : ℕ) (d r : Fin l → ℕ),
+                  StrictAnti d →
+                    (∀ (j : Fin l), 0 < d j ∧ d j ≤ m ∧ 0 < r j) →
+                      ↑(∑ j, r j) ≤ p →
+                        have L := ∑ j, r j * d j;
+                        (∀ (n : ℕ),
+                            MeasureTheory.Integrable (fun H => ∏ j, ExchangeableArrays.coefficient n (d j) H ^ r j) μ) ∧
+                          MeasureTheory.Integrable (fun H => ∏ j, a (d j) H ^ r j) μ ∧
+                            ∫ (H : ExchangeableArrays.InfiniteHermitian), ∏ j, a (d j) H ^ r j ∂μ =
+                              (∑ n ∈ Finset.range (L + 1),
+                                  (-1) ^ (n + L) * ↑(L.choose n) * ↑n ^ L *
+                                    ∫ (H : ExchangeableArrays.InfiniteHermitian),
+                                      ∏ j, ExchangeableArrays.coefficient n (d j) H ^ r j ∂μ) /
+                                ↑L.factorial
+'PaperComparator.Arrays.theorem1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Arrays.proposition2_12_rank_family (μ : MeasureTheory.Measure ExchangeableArrays.InfiniteHermitian)
+  [MeasureTheory.IsProbabilityMeasure μ] (hμ : ExchangeableArrays.IsPermutationInvariant μ) {l : ℕ} (d r : Fin l → ℕ)
+  (hr : 0 < ∑ j, r j) (hd : ∀ (j : Fin l), 0 < d j)
+  (hdet : ∀ (j : Fin l), MeasureTheory.MemLp (fun H => (ExchangeableArrays.corner (d j) H).det.re) (∑ j, ↑(r j)) μ) :
+  have L := ∑ j, r j * d j;
+  (∀ (N : ℕ), MeasureTheory.Integrable (fun H => ∏ j, ExchangeableArrays.elementaryOfCorner N (d j) H ^ r j) μ) ∧
+    MeasureTheory.Integrable (fun H => ∏ j, ExchangeableArrays.symmetricLimit μ (d j) H ^ r j) μ ∧
+      ∫ (H : ExchangeableArrays.InfiniteHermitian), ∏ j, ExchangeableArrays.symmetricLimit μ (d j) H ^ r j ∂μ =
+        (∏ j, ↑(d j).factorial ^ r j) / ↑L.factorial *
+          ∑ N ∈ Finset.range (L + 1),
+            (-1) ^ (N + L) * ↑(L.choose N) *
+              ∫ (H : ExchangeableArrays.InfiniteHermitian),
+                ∏ j, ExchangeableArrays.elementaryOfCorner N (d j) H ^ r j ∂μ
+'PaperComparator.Arrays.proposition2_12_rank_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Arrays.ofReal_coefficient (N d : ℕ) (H : ExchangeableArrays.InfiniteHermitian) :
+  ↑(ExchangeableArrays.coefficient N d H) = (ExchangeableArrays.reverseCharacteristic N H).coeff d
+'PaperComparator.Arrays.ofReal_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Analytic.huaPickrellPowerSumsExist (s : ℝ) (hs : 0 ≤ s) :
+  ∀ᵐ (C : JointMoments.Configuration) ∂↑(ExchangeableArrays.Proposal.pointLaw s hs),
+    Filter.Tendsto C.cutoffSum Filter.atTop (nhds (ExchangeableArrays.Proposal.q 1 C)) ∧
+      ∀ (n : ℕ), 2 ≤ n → Summable fun x => |↑x ^ n|
+'PaperComparator.Analytic.huaPickrellPowerSumsExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Analytic.finiteNormalization (N : ℕ) (s : ℂ) :
+  -(1 / 2) < s.re →
+    MeasureTheory.Integrable (ExchangeableArrays.Proposal.weight N s) MeasureTheory.volume ∧
+      ∫ (x : JointMoments.Row N), ExchangeableArrays.Proposal.weight N s x =
+          ExchangeableArrays.Proposal.normalizer N s ∧
+        ExchangeableArrays.Proposal.normalizer N s ≠ 0
+'PaperComparator.Analytic.finiteNormalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Analytic.theorem1_4 (k : ℕ) (n : Fin k → ℕ) (h : Fin k → ℝ) :
+  StrictAnti n →
+    (∀ (j : Fin k), 0 ≤ h j) →
+      ∀ (hs : 0 < ∑ j, h j),
+        let s := ∑ j, h j;
+        have w := 2 * ∑ j, h j * ↑(n j);
+        have a := JointMoments.barnesG (s + 1) ^ 2 / JointMoments.barnesG (2 * s + 1) * 2 ^ (-w);
+        have μ := ↑(ExchangeableArrays.Proposal.pointLaw s ⋯);
+        (∀ (N : ℕ),
+            MeasureTheory.Integrable
+              (fun A => ∏ j, |iteratedDeriv (n j) (ExchangeableArrays.Proposal.z A) 0| ^ (2 * h j))
+              (JointMoments.unitaryHaar N)) ∧
+          (∀ (N : ℕ),
+              MeasureTheory.Integrable
+                (fun A => ∏ j, ‖iteratedDeriv (n j) (ExchangeableArrays.Proposal.v A) 0‖ ^ (2 * h j))
+                (JointMoments.unitaryHaar N)) ∧
+            MeasureTheory.Integrable (fun C => ∏ j, |ExchangeableArrays.Proposal.Y (n j) C| ^ (2 * h j)) μ ∧
+              MeasureTheory.Integrable (fun C => ∏ j, ‖ExchangeableArrays.Proposal.twistedY (n j) C‖ ^ (2 * h j)) μ ∧
+                Filter.Tendsto (fun N => ExchangeableArrays.Proposal.haarZMoment N n h / ↑N ^ (s ^ 2 + w)) Filter.atTop
+                    (nhds
+                      (a *
+                        ∫ (C : JointMoments.Configuration),
+                          ∏ j, |ExchangeableArrays.Proposal.Y (n j) C| ^ (2 * h j) ∂μ)) ∧
+                  Filter.Tendsto (fun N => ExchangeableArrays.Proposal.haarVMoment N n h / ↑N ^ (s ^ 2 + w))
+                    Filter.atTop
+                    (nhds
+                      (a *
+                        ∫ (C : JointMoments.Configuration),
+                          ∏ j, ‖ExchangeableArrays.Proposal.twistedY (n j) C‖ ^ (2 * h j) ∂μ))
+'PaperComparator.Analytic.theorem1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Analytic.theorem1_5 (k : ℕ) (n r : Fin k → ℕ) :
+  0 < k →
+    StrictAnti n →
+      (∀ (j : Fin k), 0 < r j) →
+        have R := ∑ j, r j;
+        have L := ∑ j, r j * n j;
+        (∀ (s : ℝ),
+            (↑R - 1) / 2 < s →
+              ∀ (hs0 : 0 ≤ s),
+                (∀ (N : ℕ),
+                    MeasureTheory.Integrable (fun x => ∏ j, ExchangeableArrays.Proposal.elementary (n j) x ^ r j)
+                      (ExchangeableArrays.Proposal.finiteLaw N s)) ∧
+                  MeasureTheory.Integrable (fun C => ∏ j, ExchangeableArrays.Proposal.Y (n j) C ^ r j)
+                      ↑(ExchangeableArrays.Proposal.pointLaw s hs0) ∧
+                    ExchangeableArrays.Proposal.signedMoment n r s hs0 =
+                      (∏ j, ↑(n j).factorial ^ r j) / ↑L.factorial *
+                        ∑ N ∈ Finset.range (L + 1),
+                          (-1) ^ N * ↑(L.choose N) *
+                            ∫ (x : JointMoments.Row N),
+                              ∏ j,
+                                ExchangeableArrays.Proposal.elementary (n j) x ^
+                                  r j ∂ExchangeableArrays.Proposal.finiteLaw N s) ∧
+          ∃ P Q,
+            ∀ (s : ℝ),
+              (↑R - 1) / 2 < s →
+                ∀ (hs0 : 0 ≤ s),
+                  Polynomial.eval s Q ≠ 0 ∧
+                    ExchangeableArrays.Proposal.signedMoment n r s hs0 = Polynomial.eval s P / Polynomial.eval s Q
+'PaperComparator.Analytic.theorem1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Analytic.theorem1_9 (k : ℕ) (n : Fin (k - 1) → ℕ) :
+  2 ≤ k →
+    0 < ExchangeableArrays.Proposal.totalMultiplicity n →
+      have W := ExchangeableArrays.Proposal.weightedDegree n;
+      have D := ExchangeableArrays.Proposal.maxDeriv n;
+      ∃ P,
+        (∀ (m : Fin (D + 1)), Polynomial.natDegree (P m) ≤ W - 1) ∧
+          (∀ (m : Fin (D + 1)) (a : ℕ), ((Polynomial.coeff (P m)) a).natDegree ≤ D) ∧
+            (∀ (m : Fin (D + 1)) (a b : ℕ), (((Polynomial.coeff (P m)) a).coeff b).natDegree ≤ D) ∧
+              ∀ (N : ℕ) (s : ℂ),
+                0 < N →
+                  (↑W - 1) / 2 < s.re →
+                    (∀ (t : ℝ),
+                        MeasureTheory.Integrable
+                          (fun x =>
+                            ExchangeableArrays.Proposal.shiftedObservable n t x *
+                              ExchangeableArrays.Proposal.weight N s x)
+                          MeasureTheory.volume) ∧
+                      ExchangeableArrays.Proposal.RepresentsFromRight
+                        (ExchangeableArrays.Proposal.shiftedFiniteMoment n N s)
+                        (ExchangeableArrays.Proposal.differentialQuotient W D
+                          (fun m => ExchangeableArrays.Proposal.evalFiniteCoefficients (P m) N s)
+                          (ExchangeableArrays.Proposal.finitePhi N s))
+'PaperComparator.Analytic.theorem1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Analytic.theorem1_11 (k : ℕ) (n : Fin (k - 1) → ℕ) :
+  2 ≤ k →
+    0 < ExchangeableArrays.Proposal.totalMultiplicity n →
+      have W := ExchangeableArrays.Proposal.weightedDegree n;
+      have D := ExchangeableArrays.Proposal.maxDeriv n;
+      ∃ P,
+        (∀ (m : Fin (D + 1)), (P m).natDegree ≤ D - 1) ∧
+          (∀ (m : Fin (D + 1)) (a : ℕ), ((P m).coeff a).natDegree ≤ D) ∧
+            ∀ (s : ℝ),
+              (↑W - 1) / 2 < s →
+                ∀ (hs : 0 ≤ s),
+                  (∀ (t : ℝ),
+                      MeasureTheory.Integrable (ExchangeableArrays.Proposal.limitObservable n t)
+                        ↑(ExchangeableArrays.Proposal.pointLaw s hs)) ∧
+                    ExchangeableArrays.Proposal.RepresentsFromRight (ExchangeableArrays.Proposal.limitingMoment n s hs)
+                      (ExchangeableArrays.Proposal.differentialQuotient W D
+                        (fun m t => Polynomial.eval₂ (Polynomial.evalRingHom ↑s) (↑t) (P m))
+                        (ExchangeableArrays.Proposal.limitPhi s hs))
+'PaperComparator.Analytic.theorem1_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Analytic.corollary1_6 (s : ℝ) (hs : 1 / 2 < s) (n : ℕ) :
+  have μ := ↑(ExchangeableArrays.Proposal.pointLaw s ⋯);
+  ∫ (C : JointMoments.Configuration), |ExchangeableArrays.Proposal.Y n C| ^ 2 ∂μ =
+      PaperComparator.AnalyticDefinitions.huaPickrellPrintedUntwistedMoment s n ∧
+    ∫ (C : JointMoments.Configuration), ‖ExchangeableArrays.Proposal.twistedY n C‖ ^ 2 ∂μ =
+        PaperComparator.AnalyticDefinitions.huaPickrellPrintedTwistedMoment s n ∧
+      0 < μ {C | 0 < ‖ExchangeableArrays.Proposal.twistedY n C‖} ∧ 0 < μ {C | 0 < |ExchangeableArrays.Proposal.Y n C|}
+'PaperComparator.Analytic.corollary1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Analytic.proposition1_10 (N : ℕ) (s : ℝ) (hs : 1 / 2 < s) :
+  ExchangeableArrays.Proposal.haarZMoment N ![2, 0] ![1, s - 1] =
+    (ExchangeableArrays.Proposal.haarZMoment N (fun x => 0) fun x => s) / 16 *
+      PaperComparator.AnalyticDefinitions.finiteSecondDerivativeFactor N s
+'PaperComparator.Analytic.proposition1_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Analytic.limitingSecondPowerFourier_representsFromRight (s : ℝ) (hs : 0 ≤ s) (h : 1 / 2 < s) :
+  ExchangeableArrays.Proposal.RepresentsFromRight
+    (PaperComparator.AnalyticDefinitions.limitingSecondPowerFourier s hs 1) fun t =>
+    -(2 * ↑s) / ↑t * deriv (ExchangeableArrays.Proposal.limitPhi s hs) t
+'PaperComparator.Analytic.limitingSecondPowerFourier_representsFromRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PaperComparator.Analytic.limitingSecondPowerSqFourier_representsFromRight (s : ℝ) (hs : 0 ≤ s) (h : 3 / 2 < s) :
+  ExchangeableArrays.Proposal.RepresentsFromRight
+    (PaperComparator.AnalyticDefinitions.limitingSecondPowerFourier s hs 2) fun t =>
+    (4 * ↑s ^ 2 + 2) / ↑t ^ 2 * iteratedDeriv 2 (ExchangeableArrays.Proposal.limitPhi s hs) t -
+        12 * ↑s ^ 2 / ↑t ^ 3 * deriv (ExchangeableArrays.Proposal.limitPhi s hs) t -
+      2 / ↑t ^ 2 * ExchangeableArrays.Proposal.limitPhi s hs t
+'PaperComparator.Analytic.limitingSecondPowerSqFourier_representsFromRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PaperComparator.Analytic.proposal_integral_q_two (s : ℝ) (hs : 0 ≤ s) (h : 1 / 2 < s) :
+  MeasureTheory.Integrable (fun C => ExchangeableArrays.Proposal.q 2 C) ↑(ExchangeableArrays.Proposal.pointLaw s hs) ∧
+    ∫ (C : JointMoments.Configuration),
+          ExchangeableArrays.Proposal.q 2 C ∂↑(ExchangeableArrays.Proposal.pointLaw s hs) =
+        2 * s *
+          ∫ (C : JointMoments.Configuration),
+            ExchangeableArrays.Proposal.q 1 C ^ 2 ∂↑(ExchangeableArrays.Proposal.pointLaw s hs) ∧
+      ∫ (C : JointMoments.Configuration),
+          ExchangeableArrays.Proposal.q 2 C ∂↑(ExchangeableArrays.Proposal.pointLaw s hs) =
+        2 * s / (4 * s ^ 2 - 1)
+'PaperComparator.Analytic.proposal_integral_q_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Analytic.corollary1_13 (s : ℕ) (hs : 2 ≤ s) (p : ℝ) (hp : 0 < p) (hp₂ : p < 2) :
+  PaperComparator.AnalyticDefinitions.fractionalSecondPowerMoment s p =
+      ENNReal.ofReal (PaperComparator.AnalyticDefinitions.fractionalCosineConstant p) *
+        PaperComparator.AnalyticDefinitions.fractionalSecondPowerIntegral s p ∧
+    (PaperComparator.AnalyticDefinitions.fractionalSecondPowerMoment s p < ⊤ ↔ 3 ≤ s ∨ s = 2 ∧ p < 1) ∧
+      (PaperComparator.AnalyticDefinitions.fractionalSecondPowerIntegral s p < ⊤ ↔ 3 ≤ s ∨ s = 2 ∧ p < 1)
+'PaperComparator.Analytic.corollary1_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Analytic.sectionFourFiniteTau_painleveV (N : ℕ) (hN : 0 < N) (s : ℝ) (hs : -(1 / 2) < s) {t : ℝ}
+  (ht : t ≠ 0) :
+  PaperComparator.AnalyticDefinitions.scaledSigmaPainleveV s (↑N)⁻¹
+    (PaperComparator.AnalyticDefinitions.sectionFourFiniteTau N s) t
+'PaperComparator.Analytic.sectionFourFiniteTau_painleveV' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Analytic.sectionFourLimitTau_painleveIII (s : ℝ) (hs : 0 ≤ s) :
+  (∀ (t : ℝ),
+      t ≠ 0 →
+        AnalyticAt ℝ (PaperComparator.AnalyticDefinitions.sectionFourLimitTau s hs) t ∧
+          PaperComparator.AnalyticDefinitions.SigmaPainleveIII s
+            (PaperComparator.AnalyticDefinitions.sectionFourLimitTau s hs) t) ∧
+    (0 < s →
+        ContinuousAt (PaperComparator.AnalyticDefinitions.sectionFourLimitTau s hs) 0 ∧
+          PaperComparator.AnalyticDefinitions.sectionFourLimitTau s hs 0 = 0) ∧
+      (1 / 2 < s → HasDerivAt (PaperComparator.AnalyticDefinitions.sectionFourLimitTau s hs) 0 0)
+'PaperComparator.Analytic.sectionFourLimitTau_painleveIII' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperComparator.Analytic.proposal_limitPhi_integer_besselSeries (s : ℕ) (hs : 0 < s) (t : ℝ) :
+  ExchangeableArrays.Proposal.limitPhi ↑s ⋯ t =
+    ↑((-1) ^ (s * (s - 1) / 2) * Real.exp (-|t|) / JointMoments.barnesConstant ↑s *
+        (Matrix.of fun j k => PaperComparator.AnalyticDefinitions.modifiedBesselSeries (↑j + ↑k + 1) (2 * |t|)).det)
+'PaperComparator.Analytic.proposal_limitPhi_integer_besselSeries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
